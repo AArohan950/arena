@@ -11,6 +11,8 @@
 - **Fair by design.** The same seed gives the same match on every machine, so anyone can check any replay.
 - **Free.** Open source, and built to run on free hosting only.
 
+⭐ **Like the idea? [Star the repository](https://github.com/Viranshul-P/arena).** It helps other players and contributors find it.
+
 Arena is not hosted yet, but all of it runs on your computer.
 
 | Write | Climb |
@@ -76,6 +78,8 @@ You do not need to be an expert. There are issues for drawing maps, writing bots
 
 1. Read [CONTRIBUTING.md](CONTRIBUTING.md).
 2. See every task in [Start here](../../issues/41), or pick a [good first issue](../../issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee) and comment `/take`.
+
+**Taking part in Social Winter of Code?** We have applied for Season 7 and are waiting for an answer. Tasks with the [`SWoC27` label](https://github.com/Viranshul-P/arena/issues?q=is%3Aissue+is%3Aopen+label%3ASWoC27+no%3Aassignee) are ready to take. SWOC counts pull requests merged from 1 January, so tell us if you want yours merged sooner.
 
 [AGENTS.md](AGENTS.md) shows the code on one page. [Add a new game](docs/new-game.md) builds a complete tiny game step by step.
 
