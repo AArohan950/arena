@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { describeDeath, type State } from '@arena/snake-royale'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { describeDeath, matchEvents, type State } from '@arena/snake-royale'
 import { drawMatch, OUTRO, SEATS } from '@arena/snake-royale/renderer'
 
 const TURN_MS = 150
@@ -83,6 +83,11 @@ export function Player({ states, names, bare = false, onEnd }: Props) {
     .flatMap((s, id) => (s.death ? [{ id, ...s.death }] : []))
     .sort((a, b) => a.turn - b.turn)
   const latest = deaths.filter((d) => d.turn <= turn && d.turn > 0).at(-1)
+  const events = useMemo(() => matchEvents(states, names), [states, names])
+  const lastEventTurn = events.filter((e) => e.turn <= turn).at(-1)?.turn
+  const turnEvents = lastEventTurn === undefined ? [] : events.filter((e) => e.turn === lastEventTurn)
+  const announcement =
+    turnEvents.length === 0 ? '' : `Turn ${lastEventTurn}: ${turnEvents.map((e) => e.text).join('. ')}`
 
   return (
     <div className="player">
@@ -124,6 +129,11 @@ export function Player({ states, names, bare = false, onEnd }: Props) {
         {latest ? describeDeath(latest.id, latest, names) : `Turn ${turn}`}
         {latest && <span>turn {latest.turn}</span>}
       </p>
+      {!bare && (
+        <p className="sr-only" aria-live="polite" aria-atomic="true">
+          {announcement}
+        </p>
+      )}
       <ol className="snakes">
         {now.snakes.map((snake, id) => (
           <li key={id} className={snake.death ? 'out' : ''}>
@@ -133,6 +143,21 @@ export function Player({ states, names, bare = false, onEnd }: Props) {
           </li>
         ))}
       </ol>
+      {!bare && events.length > 0 && (
+        <details className="match-log">
+          <summary>Match log</summary>
+          <ol>
+            {events.map((e, i) => (
+              <li key={i}>
+                <b>Turn {e.turn}:</b> {e.text}{' '}
+                <span>
+                  ({e.alive} {e.alive === 1 ? 'snake' : 'snakes'} left)
+                </span>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
     </div>
   )
 }
