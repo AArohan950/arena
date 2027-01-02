@@ -1,6 +1,6 @@
 ---
 title: Draw a wide map that is not square
-labels: easy, area: game, good first issue
+labels: Easy, area: game, good first issue
 ---
 
 All maps are 17 by 17. The rules and the renderer accept any rectangle, but nobody has drawn one yet.

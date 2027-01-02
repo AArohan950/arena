@@ -1,6 +1,6 @@
 ---
 title: Draw a pinwheel map
-labels: easy, area: game, good first issue
+labels: Easy, area: game, good first issue
 ---
 
 There are three maps: field, pillars and crossing. More maps make matches less predictable, and a map is only a picture made of text.

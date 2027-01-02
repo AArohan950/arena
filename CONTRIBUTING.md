@@ -49,9 +49,9 @@ Please come back! When a pull request is merged you have a free place for the ne
 
 | Label | What to expect | Time |
 | --- | --- | --- |
-| `easy` | One or two files. The issue tells you exactly what to do | 1 to 3 hours |
-| `medium` | Three to five files, with tests | Half a day to a day |
-| `hard` | You help decide how it works. **Comment your plan first and wait for an OK** | Several days |
+| `Easy` | One or two files. The issue tells you exactly what to do | 1 to 3 hours |
+| `Medium` | Three to five files, with tests | Half a day to a day |
+| `Hard` | You help decide how it works. **Comment your plan first and wait for an OK** | Several days |
 
 ## Fair play
 
